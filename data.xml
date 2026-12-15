@@ -3,6 +3,7 @@
 <site>
   <quiz>
     <word>NAGGER</word>
+    <blank>2</blank>
     <hint>Раздражительный человек на английском</hint>
     <tries>3</tries>
   </quiz>
