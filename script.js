@@ -5,7 +5,6 @@ const save = () => localStorage.setItem("kenny", JSON.stringify(state));
 let API = false,
     wasDead = state.life <= 0;
 
-// ===== Звуки (синтез, без файлов) =====
 let ac;
 
 function tone(type, f0, f1, dur, vol = .2, delay = 0) {
@@ -29,7 +28,6 @@ const deathSound = () => { tone("sawtooth", 440, 60, 1.1);
     [0, .15, .3].forEach(d => tone("triangle", 260, 200, .12, .15, 1.3 + d)); };
 const laugh = () => [0, .18, .36, .54].forEach((d, i) => tone("square", 320 - i * 40, 140, .15, .08, d));
 
-// ===== Отрисовка =====
 function render() {
     const l = Math.max(0, Math.min(100, state.life)),
         dead = l <= 0,
@@ -56,7 +54,6 @@ function toast(t) { const e = $("toast");
     e.hidden = false;
     setTimeout(() => (e.hidden = true), 4000); }
 
-// ===== Режим: сервер или демо =====
 async function pull() {
     try {
         const r = await fetch("/api/state");
@@ -73,7 +70,6 @@ setInterval(() => {
         render(); }
 }, DECAY_MS);
 
-// ===== Картинки: если файла нет, показываем пунктирный блок с путём =====
 function fixImg(i) {
     const bad = () => { const d = document.createElement("div");
         d.className = "ph";
@@ -83,7 +79,6 @@ function fixImg(i) {
     if (i.complete && i.naturalWidth === 0) bad();
 }
 
-// ===== Оплата =====
 const modal = $("modal"),
     form = $("payForm");
 
@@ -128,7 +123,6 @@ form.onsubmit = async e => {
     toast("Демо-донат принят. Кенни дышит!");
 };
 
-// ===== Рэнди и регистрация =====
 const pModal = $("pModal"),
     pForm = $("pForm"),
     say = t => ($("randyTxt").textContent = t);
@@ -161,7 +155,6 @@ pForm.onsubmit = e => {
         toast(`Профиль создан, ${n}!`); }, seq.length * 1500);
 };
 
-// ===== Профессор Хаос (секрет: набери chaos или хаос) =====
 function rain() {
     for (let i = 0; i < 30; i++) {
         const s = document.createElement("span");
@@ -188,12 +181,10 @@ addEventListener("keydown", e => {
         chaos(); }
 });
 
-// ===== Картман машет =====
 const GREET = ["Привет, чувак! Уважай мой авторитет!", "Эй, не уходи! Задонать Кенни, он тебя ждёт.", "Слушай, у тебя случайно нет лишнего бургера?"];
 let gi = 0;
 $("gFig").onclick = () => ($("gBubble").textContent = GREET[++gi % GREET.length]);
 
-// ===== Старт =====
 document.querySelectorAll("img.ch").forEach(fixImg);
 greet();
 render();
