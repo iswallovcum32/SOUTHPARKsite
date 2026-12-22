@@ -1,6 +1,6 @@
 let WORD = "NAGGER",
     HINT = "Раздражительный человек на английском",
-    TRIES = 3; // запасные значения, если data.xml не загрузился
+    TRIES = 3; 
 
 const q = id => document.getElementById(id),
     pick = a => a[Math.random() * a.length | 0];
