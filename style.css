@@ -374,10 +374,6 @@ footer {
         scroll-behavior: auto
     }
 }
-
-
-/* ===== v2: фон города, Рэнди, Канада, Хаос ===== */
-
 .town {
     position: fixed;
     inset: 0;
@@ -565,10 +561,6 @@ body.chaos input {
 body.chaos .bubble {
     color: #1d2433
 }
-
-
-/* ===== v3: персонажи и квиз ===== */
-
 .hero {
     position: relative
 }
@@ -697,10 +689,6 @@ body.chaos .bubble {
         animation: none!important
     }
 }
-
-
-/* ===== v4: картинки персонажей ===== */
-
 .ch {
     display: block;
     max-width: 100%;
@@ -847,10 +835,6 @@ input.cell {
         animation: none!important
     }
 }
-
-
-/* ===== v5: вся логика оформления в CSS ===== */
-
 .chs {
     display: none
 }
