@@ -1,1 +1,16 @@
-{"name":"save-kenny","version":"1.0.0","type":"module","scripts":{"start":"node server.js"},"dependencies":{"express":"4.21.2","nodemailer":"6.9.16","stripe":"17.5.0"}}
+{
+  "name": "save-kenny",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "4.22.3",
+    "nodemailer": "10.6.10",
+    "stripe": "17.5.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

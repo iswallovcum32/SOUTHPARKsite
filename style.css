@@ -805,16 +805,20 @@ body.chaos .bubble {
 .cells {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: clamp(4px, 1vw, 8px);
     margin: 14px 0
 }
 
 .cell {
+    flex: 0 1 46px;
+    min-width: 0;
     width: 46px;
     height: 58px;
     display: grid;
     place-items: center;
-    font: 700 1.8rem inherit;
+    font-family: inherit;
+    font-size: 1.8rem;
+    font-weight: 700;
     background: var(--paper);
     color: var(--ink);
     border: 3px solid var(--ink);
@@ -903,4 +907,82 @@ body.chaos .norm {
 
 .char:hover img {
     transform: scale(1.06) rotate(-2deg)
+}
+
+/* Согласованная высота изображения, ячеек и мобильной панели. */
+.qr img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.quiz > div {
+    min-width: 0;
+}
+
+.cell {
+    flex-shrink: 0;
+}
+
+input.cell:disabled {
+    opacity: 1;
+    color: #1d2433;
+    -webkit-text-fill-color: #1d2433;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+body.chaos input.cell {
+    background: #e7c7ff;
+    color: #1d2433;
+}
+
+@media (max-width: 480px) {
+    .panel {
+        padding: 16px;
+        gap: 20px;
+    }
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    }
+    .cells {
+        display: grid;
+        grid-template-columns: repeat(var(--columns, 6), minmax(0, 1fr));
+        max-width: 320px;
+    }
+    .cell {
+        width: 100%;
+        min-width: 0;
+        height: 48px;
+        font-size: clamp(1.05rem, 5vw, 1.6rem);
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+    }
+    nav a, nav .btn {
+        margin: 0;
+    }
+}
+
+.sec, .hero {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 700px) {
+    .sec, .hero {
+        scroll-margin-top: 136px;
+    }
+}
+
+body.chaos .btn.alt {
+    color: #fff;
 }

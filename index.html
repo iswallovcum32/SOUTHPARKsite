@@ -12,7 +12,7 @@
     <div class="town" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ecbee"/><stop offset="1" stop-color="#e3f3fb"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sk)"/><polygon points="0,620 220,330 420,560 640,300 900,590 1150,340 1400,570 1600,420 1600,700 0,700" fill="#cddbea"/><polygon points="640,300 590,360 640,345 680,375" fill="#fff"/><polygon points="220,330 180,385 225,372 260,395" fill="#fff"/><rect y="650" width="1600" height="250" fill="#fff"/><g stroke="#1d2433" stroke-width="4"><rect x="120" y="560" width="160" height="110" fill="#e8b4a0"/><polygon points="105,560 200,490 295,560" fill="#8a5a44"/><rect x="520" y="570" width="140" height="100" fill="#a8c8e8"/><polygon points="505,570 590,505 675,570" fill="#d92b2b"/><rect x="1000" y="555" width="170" height="115" fill="#f2e2a0"/><polygon points="985,555 1085,485 1185,555" fill="#4a6a8a"/><rect x="1380" y="575" width="130" height="95" fill="#c8e0b0"/><polygon points="1365,575 1445,515 1525,575" fill="#8a5a44"/></g><g fill="#2d7a4b" stroke="#1d2433" stroke-width="3"><polygon points="330,670 370,560 410,670"/><polygon points="770,680 815,560 860,680"/><polygon points="1260,670 1300,565 1340,670"/></g><g stroke="#1d2433" stroke-width="4" fill="#f47b20"><rect x="880" y="610" width="8" height="70" fill="#1d2433"/><rect x="860" y="595" width="48" height="26" fill="#d92b2b"/></g></svg></div>
     <header class="top">
         <a href="#hero" class="logo"><span class="norm">Спаси Кенни</span><span class="chs">Профессор Хаос</span></a>
-        <nav><a href="#kenny">Донат</a><a href="#trends">Тренды</a><a href="#cast">Персонажи</a><a href="#quiz">Квиз</a><a href="#wall">Спонсоры</a><button class="btn sm" id="profileBtn">Профиль</button></nav>
+        <nav><a href="#kenny">Донат</a><a href="#trends">Тренды</a><a href="#cast">Персонажи</a><a href="#quiz">Квиз</a><a href="#wall">Спонсоры</a><button class="btn sm" type="button" id="profileBtn">Профиль</button></nav>
     </header>
 
     <section id="hero" class="hero">
@@ -31,7 +31,7 @@
             <div class="kenny" id="kennyFig"><img class="ch" src="kenny.png" alt="Кенни"></div>
             <div class="status">
                 <p id="kennyMsg" class="msg">Кенни жив. Пока.</p>
-                <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <div class="bar" role="progressbar" aria-label="Уровень жизни" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
                     <div id="lifeFill"></div>
                 </div>
                 <p class="small">Жизнь: <b id="lifeNum">60</b>% · собрано: <b id="totalSum">0</b> ₽ · смертей: <b id="deaths">0</b></p>
@@ -109,10 +109,10 @@
         </div>
     </section>
 
-    <footer>Учебный проект, пародия. Не связан с South Park Studios. Подсказка: Баттерс знает слово из пяти букв.</footer>
-    <div id="toast" class="toast" hidden></div>
+    <footer>Учебный проект, пародия. Не связан с South Park Studios. Подсказка: задание квиза загружается из XML.</footer>
+    <div id="toast" class="toast" role="status" hidden></div>
     <div class="modal" id="pModal" hidden>
-        <div class="card">
+        <div class="card" role="dialog" aria-modal="true" aria-label="Профиль">
             <button class="x" id="pClose" aria-label="Закрыть">×</button>
             <div class="randyBox">
                 <div class="randy" id="randy"><img class="ch" src="randy.png" alt="Рэнди"></div>
@@ -134,14 +134,14 @@
             <form id="payForm">
                 <label>Имя <input name="name" required maxlength="30" placeholder="Эрик Картман"></label>
                 <label>Email для чека <input name="email" type="email" required placeholder="fyou@mail.ru"></label>
-                <label>Сумма, ₽ <input name="amount" type="number" min="10" required></label>
+                <label>Сумма, ₽ <input name="amount" type="number" min="10" max="100000" step="1" required></label>
                 <button class="btn" type="submit">Перейти к оплате</button>
                 <p id="payNote" class="small"></p>
             </form>
         </div>
     </div>
-    <script src="script.js"></script>
-    <script src="quiz.js"></script>
+    <script src="script.js" defer></script>
+    <script src="quiz.js" defer></script>
 </body>
 
 </html>
