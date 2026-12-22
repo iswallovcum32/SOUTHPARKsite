@@ -18,7 +18,7 @@ function start() {
     q("qHint").textContent = HINT;
     W = [...WORD.toUpperCase()];
     if (W.length !== 6) { host("Ошибка: в data.xml слово должно быть ровно из 7 букв."); return; }
-    q("qCells").querySelectorAll("span.cell").forEach((c, i) => (c.textContent = W[i < 1 ? 0 : i + 1])); // буквы 1, 3, 4, 5, 6, 7
+    q("qCells").querySelectorAll("span.cell").forEach((c, i) => (c.textContent = W[i < 1 ? 0 : i + 1]));
     say("Я знаю это слово! Ну... почти. Вставь вторую букву!");
     host(`Попыток: ${tries}`);
     input.focus();
