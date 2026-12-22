@@ -33,7 +33,7 @@ function render() {
         dead = l <= 0,
         hurt = l > 0 && l <= 20;
     $("kenny").style.setProperty("--life", l);
-    $("kenny").dataset.state = dead ? "dead" : hurt ? "crit" : l > 50 ? "ok" : "low"; // всё оформление в style.css
+    $("kenny").dataset.state = dead ? "dead" : hurt ? "crit" : l > 50 ? "ok" : "low";
     $("lifeNum").textContent = Math.round(l);
     $("totalSum").textContent = state.total;
     $("deaths").textContent = state.deaths;
