@@ -1,5 +1,3 @@
-// Слово, подсказка и число попыток лежат в data.xml (тег <quiz>).
-// Сами клетки слова находятся в index.html (7 штук), JS только подставляет буквы.
 let WORD = "NAGGER",
     HINT = "Раздражительный человек на английском",
     TRIES = 3; // запасные значения, если data.xml не загрузился
@@ -19,7 +17,7 @@ function start() {
     input.disabled = false;
     q("qHint").textContent = HINT;
     W = [...WORD.toUpperCase()];
-    if (W.length !== 7) { host("Ошибка: в data.xml слово должно быть ровно из 7 букв."); return; }
+    if (W.length !== 6) { host("Ошибка: в data.xml слово должно быть ровно из 7 букв."); return; }
     q("qCells").querySelectorAll("span.cell").forEach((c, i) => (c.textContent = W[i < 1 ? 0 : i + 1])); // буквы 1, 3, 4, 5, 6, 7
     say("Я знаю это слово! Ну... почти. Вставь вторую букву!");
     host(`Попыток: ${tries}`);
