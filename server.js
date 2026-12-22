@@ -14,7 +14,6 @@ function tick() { // Кенни теряет 1% каждые 3 секунды, �
 }
 const app = express();
 
-// Вебхук Stripe: только он считает платёж оплаченным
 app.post("/api/webhook", express.raw({ type: "application/json" }), async (req, res) => {
   let ev;
   try { ev = stripe.webhooks.constructEvent(req.body, req.headers["stripe-signature"], E.STRIPE_WEBHOOK_SECRET); }
