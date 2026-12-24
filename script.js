@@ -81,7 +81,6 @@ function toast(t) { const e = $("toast");
     toastTimer = setTimeout(() => (e.hidden = true), 4000); }
 
 async function pull() {
-    // На GitHub Pages и при открытии файла серверных маршрутов нет.
     if (location.protocol === "file:" || location.hostname.endsWith(".github.io")) return;
     try {
         const r = await fetch("api/state", { cache: "no-store" });
