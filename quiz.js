@@ -103,7 +103,6 @@
             }
             config = { word, blank, hint: read("hint") || defaults.hint, tries: attempts };
         } catch {
-            // Квиз остаётся доступен, даже если XML не загрузился.
         } finally {
             start();
             reset.disabled = false;
