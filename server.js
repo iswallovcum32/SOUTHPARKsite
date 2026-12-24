@@ -103,9 +103,6 @@ app.post("/api/checkout", async (req, res) => {
         res.status(500).json({ error: "checkout failed" });
     }
 });
-
-// Для GitHub Pages публичные файлы оставлены в корне.
-// Express отдаёт только явно перечисленные файлы, не .env, state.json или server.js.
 const publicFiles = [
     "index.html", "style.css", "script.js", "quiz.js", "data.xml",
     "butters.png", "cartman.png", "ike.png", "kenny.png",
