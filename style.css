@@ -909,7 +909,6 @@ body.chaos .norm {
     transform: scale(1.06) rotate(-2deg)
 }
 
-/* Согласованная высота изображения, ячеек и мобильной панели. */
 .qr img {
     width: 100%;
     height: 100%;
